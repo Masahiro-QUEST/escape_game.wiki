@@ -57,17 +57,12 @@ bool _isPlaying = false;
 ```
   void _incrementCounter() {
     setState(() {
-      // This call to setState tells the Flutter framework that something has<br>
-      // changed in this State, which causes it to rerun the build method below<br>
-      // so that the display can reflect the updated values. If we changed<br>
-      // _counter without calling setState(), then the build method would not be<br>
-      // called again, and so nothing would appear to happen.<br>
-      _counter++;<br>
-      if (_counter % 3 == 0) {<br>
-        _controller_jump.isActive = true;<br>
-      } else {<br>
-        _controller_shake.isActive = true;<br>
-      }<br>
-    });<br>
+      _counter++;
+      if (_counter % 3 == 0) {
+        _controller_jump.isActive = true;
+      } else {
+        _controller_shake.isActive = true;
+      }
+    });
   }
 ```
