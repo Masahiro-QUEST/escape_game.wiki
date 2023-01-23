@@ -1,16 +1,12 @@
-# アニメーションを再生する方法
-リソースの追加
+# アニメーションを再生する方法<br>
+リソースの追加<br>
 `flutter:
-
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
   uses-material-design: true
   assets:
     - assets/wattson.riv
-    - assets/wattson2.riv`
+    - assets/wattson2.riv`<br>
 
-コントローラと再生中かどうかを表すフラグを宣言
+コントローラと再生中かどうかを表すフラグを宣言<br>
 `import 'package:flutter/material.dart';
 import 'package:rive/rive.dart';
 
@@ -19,9 +15,9 @@ late RiveAnimationController _controller_jump;
 late RiveAnimationController _controller_shake;
 
 /// Is the animation currently playing?
-bool _isPlaying = false;`
+bool _isPlaying = false;`<br>
 
-initState内でコントローラの設定
+initState内でコントローラの設定<br>
 `@override
   void initState() {
     super.initState();
@@ -37,11 +33,11 @@ initState内でコントローラの設定
       onStop: () => setState(() => _isPlaying = false),
       onStart: () => setState(() => _isPlaying = true),
     );
-  }`
+  }`<br>
 
-ウィジェットとして配置
-この時Columnなどに配置する際はExpandedなどで大きさに制約を持たせないと例外を吐く
-参考：https://stackoverflow.com/questions/73354608/how-to-add-a-rive-animation-inside-a-column
+ウィジェットとして配置<br>
+この時Columnなどに配置する際はExpandedなどで大きさに制約を持たせないと例外を吐く<br>
+参考：https://stackoverflow.com/questions/73354608/how-to-add-a-rive-animation-inside-a-column<br>
 `            Expanded(
               child: RiveAnimation.asset(
                 'assets/wattson2.riv',
@@ -49,9 +45,9 @@ initState内でコントローラの設定
                 fit: BoxFit.cover,
                 controllers: [_controller_jump, _controller_shake],
               ),
-            ),`
+            ),`<br>
 
-コントローラのisActiveプロパティにtrueを代入すると再生される
+コントローラのisActiveプロパティにtrueを代入すると再生される<br>
 `  void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -66,4 +62,4 @@ initState内でコントローラの設定
         _controller_shake.isActive = true;
       }
     });
-  }`
+  }`<br>
