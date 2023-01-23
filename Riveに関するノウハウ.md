@@ -1,10 +1,11 @@
 # アニメーションを再生する方法<br>
 ## リソースの追加<br>
-`flutter:<br>
-  uses-material-design: true<br>
-  assets:<br>
-    - assets/wattson.riv<br>
-    - assets/wattson2.riv`<br>
+`flutter:
+  uses-material-design: true
+  assets:
+    - assets/wattson.riv
+    - assets/wattson2.riv
+`
 
 ## コントローラと再生中かどうかを表すフラグを宣言<br>
 `import 'package:flutter/material.dart';<br>
