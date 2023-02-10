@@ -1,5 +1,10 @@
 # 怒られるケース
 ## 1,constで定義したWeget内で使用している<br>
+constは定数（再代入不可）を定義するもの。
+さらにconstはコンパイル時に評価される、なので他の変数を代入することはできない。
+※評価の段階では変数が定義されていないのでエラーとなる
+constを削除すればエラーは出ない
+
 ```
       child: const Center(
           child: RiveAnimation.asset(Assets.animation.keyVault),
