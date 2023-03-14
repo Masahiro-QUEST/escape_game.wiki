@@ -66,3 +66,71 @@ bool _isPlaying = false;
     });
   }
 ```
+# ステートマシンを使った状態遷移
+## 嬉しいこと
+フラグや、数値でアニメーションをコントロールできる
+具体的には、、、
+* フラグがTrueの時はアニメーションA、FalseのときはアニメーションBを再生
+* 数値が増えるごとにアニメーションが進む（プログレスバーをriveで作る）
+
+## Riveの設定
+StateMachineを作ってアニメーションをつなげてく<br>
+ポイントはAnyStateでつなぐとどのステートにいてもフラグや数値の影響を与えれる<br>
+※フラグの設定は後述<br>
+![image](https://user-images.githubusercontent.com/20916694/224995447-18652877-8e1e-4c95-8c7e-aef566b67918.png)<br>
+
+フラグや数値はここから追加する<br>
+![image](https://user-images.githubusercontent.com/20916694/224995895-9c390eb0-be6a-429f-8fc0-7db059b9e2ac.png)<br>
+
+追加したフラグ、数値とアニメーションの関連付けは<br>
+以下から行う<br>
+![image](https://user-images.githubusercontent.com/20916694/224996307-e9055618-796b-423e-ae4b-c12df4b9faf9.png)
+![image](https://user-images.githubusercontent.com/20916694/224996346-c1350233-2731-421b-8f9b-158f2d8d0aba.png)<br>
+![image](https://user-images.githubusercontent.com/20916694/224998918-8cefccb2-d685-451b-9b23-38bfeb56bb85.png)
+![image](https://user-images.githubusercontent.com/20916694/224998974-054fe1c1-28e1-4eae-a59f-c598553e74ee.png)<br>
+
+## Flutterの設定
+インポート
+```
+import 'package:rive/rive.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:async';
+```
+
+各種インスタンスの初期化
+```
+Artboard? _riveArtboard;
+StateMachineController? _controller;
+SMIInput<bool>? _isCharge;
+```
+
+設定
+```
+  @override
+  void initState() {
+    super.initState();
+
+    rootBundle.load(Assets.animation.chargeDoor).then(
+      (data) async {
+        // Load the RiveFile from the binary data.
+        final file = RiveFile.import(data);
+
+        // The artboard is the root of the animation and gets drawn in the
+        // Rive widget.
+        final artboard = file.mainArtboard;
+        var controller = StateMachineController.fromArtboard(artboard, 'Door');
+        if (controller != null) {
+          artboard.addController(controller);
+          _isCharge = controller.findInput('isCharge');
+        }
+        setState(() => _riveArtboard = artboard);
+      },
+    );
+  }
+```
+
+残り書く
+
+
+
