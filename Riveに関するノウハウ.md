@@ -67,6 +67,7 @@ bool _isPlaying = false;
   }
 ```
 # ステートマシンを使った状態遷移
+[参考にしたソースコード](https://github.com/Masahiro-QUEST/escape_game/blob/escape_game/lib/presentation/pages/game_page/escape_me_fourth_stage.dart)
 ## 嬉しいこと
 フラグや、数値でアニメーションをコントロールできる
 具体的には、、、
@@ -105,7 +106,15 @@ StateMachineController? _controller;
 SMIInput<bool>? _isCharge;
 ```
 
-設定
+initメソッド内
+ポイント
+* var controller = StateMachineController.fromArtboard(artboard, 'Door');<br>
+→ステートマシンの名称<br>
+![image](https://user-images.githubusercontent.com/20916694/225303839-1328549f-482a-4894-ace1-ecd03086c303.png)<br>
+* _isCharge = controller.findInput('isCharge');<br>
+→フラグの名称<br>
+![image](https://user-images.githubusercontent.com/20916694/225303984-f49a3323-457a-400c-ae11-9fcc7631342c.png)<br>
+
 ```
   @override
   void initState() {
@@ -130,7 +139,50 @@ SMIInput<bool>? _isCharge;
   }
 ```
 
-残り書く
+Viewの実装
+アニメーションと動き確認用ボタンの配置
+```
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Skills Machine'),
+      ),
+      body: Center(
+        child: _riveArtboard == null
+            ? const SizedBox()
+            : Stack(
+                children: [
+                  Positioned.fill(
+                    child: Rive(
+                      artboard: _riveArtboard!,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned.fill(
+                    bottom: 32,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        ElevatedButton(
+                          child: const Text('Charge'),
+                          onPressed: () => _isCharge?.value = true,
+                        ),
+                        const SizedBox(width: 10),
+                        ElevatedButton(
+                          child: const Text('Discharge'),
+                          onPressed: () => _isCharge?.value = false,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+```
 
 
 
